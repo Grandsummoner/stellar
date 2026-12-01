@@ -9,18 +9,24 @@
 // and the SAME public fields the construction code in Stellar.cpp already sets,
 // but uses the pattern proven on hardware by skyline-mm and the Spaces Command
 // and Intel ports: bundled-SVG jacks, plain VCVButton with a separate light
-// child, and plain RoundBlackKnob.
+// child, and bundled-SVG knob.
 //
 // Known visual differences on device (cosmetic only, the DSP is identical):
 //  - Oscillator-select buttons are round buttons with a light (yellow for
 //    Voice 1, red for Voice 2) instead of the square buttons that fill brass /
 //    maroon when lit.
-//  - Knobs are the stock RoundBlackKnob size and look.
+//  - Knobs are bundled SvgKnob art at the original 5.6 mm size (dark body, light pointer).
 #include "plugin.hpp"
 
 using namespace rack::componentlibrary;
 
-struct StellarKnob : RoundBlackKnob {};
+struct StellarKnob : app::SvgKnob {
+	StellarKnob() {
+		minAngle = -0.8f * (float) M_PI;
+		maxAngle = 0.8f * (float) M_PI;
+		setSvg(APP->window->loadSvg(asset::plugin(pluginInstance, "res/StellarKnob.svg")));
+	}
+};
 
 struct StellarPort : app::SvgPort {
 	StellarPort() {

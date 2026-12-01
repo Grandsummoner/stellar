@@ -22,10 +22,10 @@ Needs cmake >= 3.22, ninja, and `arm-none-eabi-gcc` 12.2/12.3/15.3.
 Only widgets (see `mm_widgets.hpp`); the module/DSP code is shared. MetaModule draws
 knobs/buttons/lights itself, so the custom NanoVG widgets are swapped for ones built
 the same way as skyline-mm (proven on hardware): jacks are `app::SvgPort` using a
-bundled SVG (`svg/StellarJack.svg`, pre-rendered 1:1 to `assets/StellarJack.png`),
-buttons are `VCVButton` with a separate light, knobs are `RoundBlackKnob`.
+bundled SVG (`svg/StellarJack.svg`, pre-rendered at device pixel size (mm x 1.868) to `assets/StellarJack.png`),
+buttons are `VCVButton` with a separate light, knobs are `SvgKnob` with bundled art (original size, dark body).
 
 Cosmetic differences on device: the oscillator-select buttons are round buttons with a
 light (yellow = Voice 1, red = Voice 2) instead of squares that fill brass/maroon, and
-the knobs are stock size and look. The panel PNG in `assets/` is rendered from
+the knobs are bundled art at the original size. The panel PNG in `assets/` is rendered from
 `res/Stellar.svg` at 240px height (re-render if you change the panel).
