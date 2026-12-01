@@ -1,0 +1,12 @@
+{
+	"MetaModuleBrandName": "Grandsummoner",
+	"MetaModulePluginMaintainer": "Grandsummoner",
+	"MetaModulePluginMaintainerUrl": "https://github.com/Grandsummoner/stellar",
+	"MetaModuleDescription": "Stellar: dual-voice companion synth (4 switchable oscillators per voice into a Moog-style ladder filter, ADSR, MOD VCA input, subs, noise), ported from the VCV Rack plugin.",
+	"MetaModuleIncludedModules": [
+		{
+			"slug": "Stellar",
+			"name": "Stellar"
+		}
+	]
+}

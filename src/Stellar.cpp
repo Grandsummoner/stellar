@@ -424,6 +424,13 @@ struct Stellar : Module {
 	}
 };
 
+// MetaModule build (-DMETAMODULE, see metamodule/): the custom NanoVG-drawn
+// widgets below can't render on the device, so that build substitutes
+// stock-based widgets from metamodule/mm_widgets.hpp. The Rack build is unchanged.
+#ifdef METAMODULE
+#include "mm_widgets.hpp"
+#else
+#define MM_WIDGET_ADDPARAM_OVERLOADS
 // ---------------------------------------------------------------------
 // Widgets -- reuses the same visual language as Spaces Command (empty-
 // until-lit SquareButton, same palette) for family consistency, per
@@ -513,8 +520,10 @@ struct StellarKnob : ParamWidget {
 		nvgStroke(args.vg);
 	}
 };
+#endif  // METAMODULE
 
 struct StellarWidget : ModuleWidget {
+	MM_WIDGET_ADDPARAM_OVERLOADS
 	StellarWidget(Stellar* module) {
 		setModule(module);
 		// box.size deliberately NOT set manually here -- setPanel() below
